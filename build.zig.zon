@@ -1,0 +1,17 @@
+.{
+    .name = .ziex_app,
+    .version = "0.0.0",
+    .fingerprint = 0x7246d8c908f650a4,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .ziex = .{
+            .url = "git+https://github.com/ziex-dev/ziex?ref=v0.2.0#b8864e3323f0d0131a6b242770f69d07bd602690",
+            .hash = "ziex-0.2.0-Z3YcvTtqmwBk_Jt7OhrzMupwSrIUEHFP4kGQtSDh_4tW",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "app",
+    },
+}

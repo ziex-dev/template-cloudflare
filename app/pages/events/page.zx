@@ -1,0 +1,57 @@
+pub fn Page(page: zx.Page) zx.Component {
+    return (
+        <main @allocator={page.arena}>
+            <div class="page-head">
+                <h1>Events</h1>
+                <p>Handle clicks on the client or round-trip to the server.</p>
+            </div>
+            <div class="grid">
+                <section class="card">
+                    <h3>Client</h3>
+                    <p>Updates state in the browser.</p>
+                    <ClientEvent @client />
+                </section>
+                <section class="card">
+                    <h3>Server</h3>
+                    <p>Runs the handler on the server.</p>
+                    <ServerEvent @client />
+                </section>
+            </div>
+        </main>
+    );
+}
+
+pub fn ClientEvent(allocator: zx.Allocator, hooks: *zx.Hooks) zx.Component {
+    const count = hooks.state(i32, 1);
+    return (
+        <button @{allocator} onclick={hooks.bind(onClient, .{count})}>
+            Click Me {count}
+        </button>
+    );
+}
+
+fn onClient(count: *zx.State(i32)) void {
+    count.set(count.get() + 1);
+    std.log.info("Client> {d}\n", .{count.get()});
+}
+
+pub fn ServerEvent(allocator: zx.Allocator, hooks: *zx.Hooks) zx.Component {
+    const count = hooks.state(i32, 1);
+    return (
+        <button @{allocator} onclick={hooks.bind(onServer, .{count})}>
+            Click Me {count}
+        </button>
+    );
+}
+
+pub fn onServer(_: *zx.server.Event, count: *zx.State(i32)) void {
+    count.set(count.get() + 1);
+    std.log.info("Server> {d}\n", .{count.get()});
+}
+
+pub const options: zx.Page.Options = .{
+    .methods = &.{ .GET, .POST },
+};
+
+const zx = @import("zx");
+const std = @import("std");
